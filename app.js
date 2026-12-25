@@ -179,7 +179,7 @@
     countdownHost.firstChild.remove();
     const values = $$('strong', countdownHost);
     const update = () => {
-      const remaining = Math.max(0, Math.floor((new Date('2027-01-17T09:30:00+07:00') - Date.now()) / 1000));
+      const remaining = Math.max(0, Math.floor((new Date('2027-01-09T17:00:00+07:00') - Date.now()) / 1000));
       const parts = [Math.floor(remaining / 86400), Math.floor(remaining / 3600) % 24, Math.floor(remaining / 60) % 60, remaining % 60];
       values.forEach((node, index) => { node.textContent = String(parts[index]).padStart(2, '0'); });
     };

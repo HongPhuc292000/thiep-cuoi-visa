@@ -1,6 +1,11 @@
 html { scroll-behavior: smooth; background: #fff; }
 html.auto-scrolling { scroll-behavior: auto; }
 body { margin: 0; }
+.wedding-schedule { width: 100%; max-width: 460px; margin: 0 auto; padding: 0; list-style: none; color: #ece4d8; font-family: 'Times New Roman', serif; }
+.wedding-schedule li { display: grid; grid-template-columns: 58px 10px minmax(0, 1fr); align-items: center; gap: 18px; padding: 12px 0; text-align: left; }
+.wedding-schedule time { font-size: 20px; font-variant-numeric: tabular-nums; }
+.wedding-schedule li > span:last-child { font-size: 16px; line-height: 1.5; }
+.schedule-dot { width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
 body.envelope-visible { overflow: hidden; }
 #invitation { cursor: auto; }
 #envelope.opening { overflow: hidden; }

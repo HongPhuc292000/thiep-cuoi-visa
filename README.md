@@ -21,8 +21,8 @@ Website dùng HTML, CSS và JavaScript thuần. Không cần cài thư viện đ
 - Mở thiệp theo mẫu: dấu sáp phóng nhẹ rồi tan biến với vòng sáng, tấm thiệp bay lên và trái tim tỏa ra, sau đó hiện nội dung (khoảng 1,4 giây).
 - Tự cuộn nhẹ khoảng 2 giây sau khi hiệu ứng mở thiệp kết thúc (2,6 giây khi mở thẳng bằng URL), tốc độ 32px/giây. Dừng khi khách cuộn, chạm, nhấn phím điều hướng hoặc tương tác; không tự cuộn nếu thiết bị bật chế độ giảm chuyển động.
 - Thông tin hai gia đình, lễ thành hôn, tiệc cưới, lịch và lịch trình.
-- Album 7 ảnh với hiệu ứng 3D, chuyển ảnh, vuốt trên điện thoại và xem toàn màn hình trong hộp thoại.
-- Thông tin lễ thành hôn Lê Anh Kiệt & Vi Sa: 09:30 Chủ nhật, ngày 17/01/2027 (10 tháng 12 năm Bính Ngọ), tại Nhà văn hóa tổ dân phố số 6, phường Yên Nghĩa, TP. Hà Nội; lịch, đếm ngược và liên kết bản đồ đồng bộ theo thiệp giấy.
+- Album 8 ảnh với hiệu ứng 3D, chuyển ảnh, vuốt trên điện thoại và xem toàn màn hình trong hộp thoại.
+- Thông tin tiệc mừng lễ vu quy Vi Sa & Lê Anh Kiệt: 17:00 thứ Bảy, ngày 09/01/2027 (02 tháng 12 năm Bính Ngọ), tại Khách sạn Mường Thanh Con Cuông, thôn Lam Sơn, xã Con Cuông, tỉnh Nghệ An; lịch, đếm ngược và liên kết bản đồ đồng bộ theo thiệp giấy.
 - Bản đồ, chỉ đường và thêm sự kiện vào Google Calendar.
 - Xác nhận tham dự, sổ lưu bút và tải QR mừng cưới. Đã bỏ nút gợi ý lời chúc và liên kết footer Chung Đôi.
 - Hộp quà mừng với hai phong bì nổi nhẹ, bóng đổ và ánh sao nhấp nháy; rê chuột hoặc dùng bàn phím để phóng nhẹ và lắc phong bì theo mẫu. Nhấn/chạm để mở hộp QR.
@@ -32,7 +32,7 @@ Website dùng HTML, CSS và JavaScript thuần. Không cần cài thư viện đ
 
 **Phạm vi:** Giao diện được dựng theo trang demo, không bao gồm mã nguồn backend, trang quản trị hay dịch vụ tạo thiệp của hệ thống gốc. Xác nhận tham dự vẫn lưu bằng `localStorage` trên trình duyệt hiện tại. Sổ lời chúc đã tích hợp Google Sheets + Apps Script, chờ duyệt và đọc danh sách công khai, không dùng CAPTCHA. Cấu hình theo [GOOGLE-SHEETS-SETUP.md](GOOGLE-SHEETS-SETUP.md) để bật nhận lời chúc; khi chưa cấu hình, nút gửi khóa và danh sách ghi rõ là mẫu.
 
-Tên, gia đình, ngày giờ và địa điểm đã cập nhật theo ảnh thiệp giấy. Thông tin ngân hàng/QR vẫn theo mẫu vì ảnh không có dữ liệu thay thế. Tài nguyên của mẫu giữ quyền sở hữu theo nguồn gốc của chúng.
+Tên, gia đình, ngày giờ và địa điểm đã cập nhật theo ảnh thiệp giấy. Thông tin mừng cưới: chú rể ACB, số tài khoản `17370171`, chủ tài khoản `LE ANH KIET`; cô dâu Techcombank, số tài khoản `19034584541019`, chủ tài khoản `VI SA`. Hai ảnh VietQR được tạo offline và lưu tại `assets/qr-chu-re-acb.png`, `assets/qr-co-dau-techcombank.png`; đã đọc lại mã để kiểm tra ngân hàng và số tài khoản. Tài nguyên của mẫu giữ quyền sở hữu theo nguồn gốc của chúng.
 
 ## Chỉnh sửa
 
@@ -60,3 +60,5 @@ node scripts/verify.cjs
 Kiểm tra giao diện ở chiều rộng 320, 390, 768 và 1440px; mở thiệp, album, lightbox, lưu xác nhận, khóa sổ lời chúc khi chưa cấu hình và tải QR. Ảnh chụp kiểm tra lưu ở `artifacts/` (không đưa vào Git). Bản đồ được thay bằng nội dung giả trong bài kiểm tra để không phụ thuộc mạng; tích hợp Google Maps thực tế cần kiểm tra với Internet.
 
 Chạy `npm run test:guestbook` để kiểm tra logic bảo vệ Apps Script bằng mô phỏng dịch vụ; chạy `node scripts/verify-guestbook.cjs` để kiểm tra giao diện/API giả lập. Google Sheets thật phải được kiểm tra sau khi thiết lập tài khoản theo hướng dẫn.
+
+Lịch trình nhà gái: 17:00 đón khách; 17:30 bắt đầu lễ cưới; 18:00 khai tiệc; 18:30 cắt bánh nâng ly; 19:00 party time. Album dùng 8 ảnh trong `assets/album/`. Địa điểm: https://maps.app.goo.gl/jdMwwL8FnJ6TzP8y5?g_st=iz
