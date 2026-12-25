@@ -24,15 +24,14 @@ Website dùng HTML, CSS và JavaScript thuần. Không cần cài thư viện đ
 - Album 8 ảnh với hiệu ứng 3D, chuyển ảnh, vuốt trên điện thoại và xem toàn màn hình trong hộp thoại.
 - Thông tin tiệc mừng lễ vu quy Vi Sa & Lê Anh Kiệt: 17:00 thứ Bảy, ngày 09/01/2027 (02 tháng 12 năm Bính Ngọ), tại Khách sạn Mường Thanh Con Cuông, thôn Lam Sơn, xã Con Cuông, tỉnh Nghệ An; lịch, đếm ngược và liên kết bản đồ đồng bộ theo thiệp giấy.
 - Bản đồ, chỉ đường và thêm sự kiện vào Google Calendar.
-- Xác nhận tham dự, sổ lưu bút và tải QR mừng cưới. Đã bỏ nút gợi ý lời chúc và liên kết footer Chung Đôi.
-- Hộp quà mừng với hai phong bì nổi nhẹ, bóng đổ và ánh sao nhấp nháy; rê chuột hoặc dùng bàn phím để phóng nhẹ và lắc phong bì theo mẫu. Nhấn/chạm để mở hộp QR.
+- Xác nhận tham dự và sổ lưu bút. Đã bỏ nút gợi ý lời chúc và liên kết footer Chung Đôi.
 - Nhạc nền “50 năm về sau” theo bản demo, phát lặp khi mở thiệp, nút bật/tắt ở góc dưới bên phải. Nếu trình duyệt chặn tự phát, nhấn nút nhạc để nghe.
 
 Ảnh, CSS và phông chữ đã lưu trong `assets/`. Bản đồ, chỉ đường và Google Calendar cần Internet.
 
 **Phạm vi:** Giao diện được dựng theo trang demo, không bao gồm mã nguồn backend, trang quản trị hay dịch vụ tạo thiệp của hệ thống gốc. Xác nhận tham dự vẫn lưu bằng `localStorage` trên trình duyệt hiện tại. Sổ lời chúc đã tích hợp Google Sheets + Apps Script, chờ duyệt và đọc danh sách công khai, không dùng CAPTCHA. Cấu hình theo [GOOGLE-SHEETS-SETUP.md](GOOGLE-SHEETS-SETUP.md) để bật nhận lời chúc; khi chưa cấu hình, nút gửi khóa và danh sách ghi rõ là mẫu.
 
-Tên, gia đình, ngày giờ và địa điểm đã cập nhật theo ảnh thiệp giấy. Thông tin mừng cưới: chú rể ACB, số tài khoản `17370171`, chủ tài khoản `LE ANH KIET`; cô dâu Techcombank, số tài khoản `19034584541019`, chủ tài khoản `VI SA`. Hai ảnh VietQR được tạo offline và lưu tại `assets/qr-chu-re-acb.png`, `assets/qr-co-dau-techcombank.png`; đã đọc lại mã để kiểm tra ngân hàng và số tài khoản. Tài nguyên của mẫu giữ quyền sở hữu theo nguồn gốc của chúng.
+Tên, gia đình, ngày giờ và địa điểm đã cập nhật theo ảnh thiệp giấy. Tài nguyên của mẫu giữ quyền sở hữu theo nguồn gốc của chúng.
 
 ## Chỉnh sửa
 
@@ -57,7 +56,7 @@ Bài kiểm tra trình duyệt dùng `playwright-core` với Chrome cài sẵn t
 node scripts/verify.cjs
 ```
 
-Kiểm tra giao diện ở chiều rộng 320, 390, 768 và 1440px; mở thiệp, album, lightbox, lưu xác nhận, khóa sổ lời chúc khi chưa cấu hình và tải QR. Ảnh chụp kiểm tra lưu ở `artifacts/` (không đưa vào Git). Bản đồ được thay bằng nội dung giả trong bài kiểm tra để không phụ thuộc mạng; tích hợp Google Maps thực tế cần kiểm tra với Internet.
+Kiểm tra giao diện ở chiều rộng 320, 390, 768 và 1440px; mở thiệp, album, lightbox, lưu xác nhận, khóa sổ lời chúc khi chưa cấu hình và xác nhận đã bỏ phần QR. Ảnh chụp kiểm tra lưu ở `artifacts/` (không đưa vào Git). Bản đồ được thay bằng nội dung giả trong bài kiểm tra để không phụ thuộc mạng; tích hợp Google Maps thực tế cần kiểm tra với Internet.
 
 Chạy `npm run test:guestbook` để kiểm tra logic bảo vệ Apps Script bằng mô phỏng dịch vụ; chạy `node scripts/verify-guestbook.cjs` để kiểm tra giao diện/API giả lập. Google Sheets thật phải được kiểm tra sau khi thiết lập tài khoản theo hướng dẫn.
 

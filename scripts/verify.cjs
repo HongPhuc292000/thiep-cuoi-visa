@@ -38,12 +38,7 @@ const fs = require('node:fs/promises');
     assert.match(await page.locator('.guestbook-status').textContent(), /chưa mở nhận lời chúc/);
     await page.reload({ waitUntil: 'networkidle' });
     assert.equal(await page.evaluate(() => localStorage.getItem('wedding-wishes')), null);
-    await page.getByRole('button', { name: 'Mở hộp mừng cưới', exact: true }).click();
-    assert.equal(await page.getByRole('dialog', { name: 'Hộp quà mừng cưới', exact: true }).isVisible(), true);
-    const downloadPromise = page.waitForEvent('download');
-    await page.getByRole('button', { name: 'Lưu QR', exact: true }).first().click();
-    assert.match((await downloadPromise).suggestedFilename(), /qr-mung-cuoi-chu-re/);
-    await page.getByRole('button', { name: 'Đóng hộp quà', exact: true }).click();
+    assert.equal(await page.locator('img[src*="qr-"], button[aria-label="Mở hộp mừng cưới"]').count(), 0);
     const broken = await page.locator('#invitation img').evaluateAll(images => images.filter(image => !image.complete || !image.naturalWidth).map(image => image.src));
     assert.deepEqual(broken, []);
     for (const width of [390, 320, 768]) {
@@ -58,6 +53,6 @@ const fs = require('node:fs/promises');
     }
     assert.deepEqual(errors, []);
     assert.deepEqual(missing, []);
-    console.log('PASS: desktop/mobile layouts, local images/fonts, envelope, countdown, album/lightbox, RSVP, guestbook configuration lock, QR download.');
+    console.log('PASS: desktop/mobile layouts, local images/fonts, envelope, countdown, album/lightbox, RSVP, guestbook configuration lock, QR section removed.');
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

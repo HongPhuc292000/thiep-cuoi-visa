@@ -259,33 +259,6 @@
   addSwipe(lightboxImage);
   showPhoto(0);
 
-  const giftButton = $('button[aria-label="Mở hộp mừng cưới"]');
-  const giftDialog = giftButton.parentElement.querySelector('dialog');
-  giftButton.classList.add('gift-envelope');
-  giftDialog.id = 'gift-dialog';
-  giftButton.setAttribute('aria-haspopup', 'dialog');
-  giftButton.setAttribute('aria-controls', giftDialog.id);
-  giftButton.setAttribute('aria-expanded', 'false');
-  giftDialog.setAttribute('aria-label', 'Hộp quà mừng cưới');
-  giftButton.addEventListener('click', () => {
-    if (giftDialog.open) return;
-    giftDialog.showModal();
-    giftButton.setAttribute('aria-expanded', 'true');
-  });
-  giftDialog.addEventListener('close', () => giftButton.setAttribute('aria-expanded', 'false'));
-  const giftClose = $('button', giftDialog);
-  giftClose.setAttribute('aria-label', 'Đóng hộp quà');
-  giftClose.addEventListener('click', () => giftDialog.close());
-  $$('button', giftDialog).filter(button => button.textContent.trim() === 'Lưu QR').forEach((button, index) => {
-    button.addEventListener('click', () => {
-      const image = $$('img', giftDialog)[index];
-      const link = document.createElement('a');
-      link.href = image.src;
-      link.download = `qr-mung-cuoi-${index === 0 ? 'chu-re' : 'co-dau'}.png`;
-      link.click();
-    });
-  });
-
   const rsvpDialog = $('#rsvp');
   const rsvpForm = $('#rsvp-form');
   const rsvpButton = $$('button', invitation).find(button => button.textContent.trim() === 'XÁC NHẬN THAM DỰ');
