@@ -60,4 +60,4 @@ Kiểm tra giao diện ở chiều rộng 320, 390, 768 và 1440px; mở thiệp
 
 Chạy `npm run test:guestbook` để kiểm tra logic bảo vệ Apps Script bằng mô phỏng dịch vụ; chạy `node scripts/verify-guestbook.cjs` để kiểm tra giao diện/API giả lập. Google Sheets thật phải được kiểm tra sau khi thiết lập tài khoản theo hướng dẫn.
 
-Lịch trình nhà gái: 17:00 đón khách; 17:30 bắt đầu lễ cưới; 18:00 khai tiệc; 18:30 cắt bánh nâng ly; 19:00 party time. Album dùng 8 ảnh trong `assets/album/`. Địa điểm: https://maps.app.goo.gl/jdMwwL8FnJ6TzP8y5?g_st=iz
+Lịch trình nhà gái: 17:00 đón khách; 17:30 bắt đầu lễ vu quy; 18:00 khai tiệc; 18:30 cắt bánh nâng ly; 19:00 party time. Album dùng 8 ảnh trong `assets/album/`. Địa điểm: https://maps.app.goo.gl/jdMwwL8FnJ6TzP8y5?g_st=iz
